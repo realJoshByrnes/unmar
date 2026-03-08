@@ -14,14 +14,14 @@ fn test_list_mar() {
     file2.write_all(b"Rust Testing").unwrap();
 
     // Insert MAR (from input dir)
-    unmar::insert::insert_mar(mar_file.to_str().unwrap(), Some(test_dir.to_str().unwrap())).unwrap();
+    unmar::insert::insert_mar(mar_file.to_str().unwrap(), Some(test_dir.to_str().unwrap()))
+        .unwrap();
 
     // List MAR
     unmar::extract::list_mar(mar_file.to_str().unwrap()).unwrap();
 }
 use std::fs::{self, File};
 use std::io::Write;
-use std::path::PathBuf;
 use unmar::extract;
 use unmar::insert;
 
@@ -41,11 +41,15 @@ fn test_insert_and_extract_roundtrip() {
     file1.write_all(b"Hello World!").unwrap();
     file2.write_all(b"Rust Testing").unwrap();
 
-        // Insert MAR (from input dir)
-        insert::insert_mar(mar_file.to_str().unwrap(), Some(test_dir.to_str().unwrap())).unwrap();
+    // Insert MAR (from input dir)
+    insert::insert_mar(mar_file.to_str().unwrap(), Some(test_dir.to_str().unwrap())).unwrap();
 
     // Extract MAR (to output dir)
-    extract::extract_mar(mar_file.to_str().unwrap(), Some(extract_dir.to_str().unwrap())).unwrap();
+    extract::extract_mar(
+        mar_file.to_str().unwrap(),
+        Some(extract_dir.to_str().unwrap()),
+    )
+    .unwrap();
 
     // Verify contents
     let extracted_file1 = fs::read(extract_dir.join("file1.txt")).unwrap();

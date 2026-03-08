@@ -38,18 +38,18 @@ fn main() -> std::io::Result<()> {
     match (
         matches.get_many::<String>("extract"),
         matches.get_many::<String>("insert"),
-        matches.get_one::<String>("list")
+        matches.get_one::<String>("list"),
     ) {
         (Some(mut values), None, None) => {
             let filename = values.next().unwrap();
             let dir = values.next();
             extract::extract_mar(filename, dir.map(|d| d.as_str()))
-        },
+        }
         (None, Some(mut values), None) => {
             let filename = values.next().unwrap();
             let dir = values.next();
             insert::insert_mar(filename, dir.map(|d| d.as_str()))
-        },
+        }
         (None, None, Some(filename)) => extract::list_mar(filename),
         _ => {
             cli.print_help().expect("Failed to print help");

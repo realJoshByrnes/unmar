@@ -1,7 +1,7 @@
-use std::fs::{self, File};
-use std::io::{self, Write, Read};
-use std::path::{Path, PathBuf};
 use crc32fast::Hasher;
+use std::fs::{self, File};
+use std::io::{self, Read, Write};
+use std::path::{Path, PathBuf};
 
 /// Recursively collect all files in the current directory
 fn collect_files(dir: &Path) -> io::Result<Vec<PathBuf>> {
@@ -45,7 +45,12 @@ pub fn insert_mar(output_filename: &str, source_dir: Option<&str>) -> io::Result
         let mut hasher = Hasher::new();
         hasher.update(&data);
         let crc32 = hasher.finalize();
-        entries.push(MarEntry { filename, size, crc32, start });
+        entries.push(MarEntry {
+            filename,
+            size,
+            crc32,
+            start,
+        });
         file_data.push(data);
         start += size;
     }
@@ -76,6 +81,9 @@ pub fn insert_mar(output_filename: &str, source_dir: Option<&str>) -> io::Result
         out.write_all(data)?;
     }
 
-    println!("Created MAR file '{}' with {} files.", output_filename, file_count);
+    println!(
+        "Created MAR file '{}' with {} files.",
+        output_filename, file_count
+    );
     Ok(())
 }
