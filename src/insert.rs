@@ -38,7 +38,9 @@ pub fn insert_mar(output_filename: &str, source_dir: Option<&str>) -> io::Result
 
     for file_path in &files {
         let rel_path = file_path.strip_prefix(dir).unwrap_or(file_path);
-        let filename = rel_path.to_string_lossy().to_string();
+        let mut filename = rel_path.to_string_lossy().to_string();
+        // Replace backslashes with forward slashes for compatibility
+        filename = filename.replace("\\", "/");
         let mut data = Vec::new();
         File::open(file_path)?.read_to_end(&mut data)?;
         let size = data.len() as u32;
